@@ -1,14 +1,14 @@
-let musicaAtualId = null;
+let playlistAtualId = null;
 function abrirModal(playlist) {
 
-    musicaAtualId = musica.id;
+    playlistAtualId = playlist.id;
 
     document.getElementById('modalPlaylist').style.display = 'block';
 
-    document.getElementById('id').value = musica.id;
+    document.getElementById('id').value = playlist.id;
     document.getElementById('nome').value = playlist.nome;
     document.getElementById('tempo').value = playlist.tempo;
-    document.getElementById('cantor').value = playlist.cantor;
+    document.getElementById('nome_a').value = playlist.cantor;
     document.getElementById('genero').value = playlist.genero;
     document.getElementById('link').value = playlist.link;
 }
@@ -21,5 +21,7 @@ function excluirMusica() {
         return;
     }
 
-    window.location.href = "excluir_produto.php?id=" + produtoAtualId;
+    window.location.href = "excluir_musica.php?id=" + playlistAtualId;
 }
+
+
