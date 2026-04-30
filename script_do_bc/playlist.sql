@@ -1,0 +1,9 @@
+CREATE Table playlist (
+id INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100) NOT NULL, 
+tempo VARCHAR(100),
+cantor VARCHAR(100),
+link VARCHAR(255),
+genero VARCHAR(100)
+);
+

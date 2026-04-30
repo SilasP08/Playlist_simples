@@ -33,7 +33,7 @@ require_once 'crud.php';
         <?php
         $playlists = readALL($pdo, 'playlist');
         foreach ($playlists as $playlist) {
-
+            
             $json = htmlspecialchars(json_encode($playlist), ENT_QUOTES, 'UTF-8');
             print '
             <div class="linha">
@@ -41,7 +41,7 @@ require_once 'crud.php';
                 <div>' . $playlist['tempo'] . '</div>
                 <div>' . $playlist['cantor'] . '</div>
                 <div>' . $playlist['genero'] . '</div>
-                <div>' . $playlist['link'] . ' 
+                <div> <a href="' . htmlspecialchars($playlist['link'], ENT_QUOTES, 'UTF-8') . '" target="_blank">Abrir</a>
                     <i class="bi bi-pencil-square btn-editar"
                     onclick=\'abrirModal(' . $json . ')\'></i>
                 </div>
@@ -64,7 +64,7 @@ require_once 'crud.php';
                             </div>
 
                             <div class="input-group">
-                                <input type="time" step="1" name="tempo" id="tempo" required>
+                                <input type="text" placeholder="00:00" name="tempo" id="tempo" required>
                                 <label for="tempo">Duração</label>
                             </div>
 
@@ -123,7 +123,7 @@ require_once 'crud.php';
                             </div>
                             <div class="form-group">
                                 <label>Duração</label>
-                                <input type="time" step="0.01" min="0" placeholder="00:00:00;00" name="tempo" required>
+                                <input type="text" placeholder="00:00" name="tempo" required>
                             </div>
                         </div>
 
